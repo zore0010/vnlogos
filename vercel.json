@@ -1,0 +1,5 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "node scripts/build.mjs && node scripts/web-assets.mjs && cd web && npm install --legacy-peer-deps && npx vite build && rm -rf dist/client/stats",
+  "outputDirectory": "web/dist/client"
+}
