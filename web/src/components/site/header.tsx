@@ -1,4 +1,4 @@
-// The top bar: brand, sections, ⌘K search, language, theme, and the GitHub star count.
+// The top bar: brand, sections, a visible search field, language, theme, and the GitHub star count.
 import { useEffect, useState } from "react"
 import { useRouterState } from "@tanstack/react-router"
 import { MenuIcon, MoonIcon, SearchIcon, SunIcon } from "lucide-react"
@@ -55,51 +55,63 @@ export function SiteHeader() {
     ["docs", "docs/", t("Docs", "Tài liệu")],
     ["request", "request/", t("Request", "Yêu cầu")],
   ]
+  const searchLabel = t("Search logos", "Tìm logo")
   const link = (s: Section, to: string, label: string, cls = "") => (
     <SiteLink key={s} to={to} aria-current={active === s ? "page" : undefined}
-      className={cn("rounded-lg px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground aria-[current=page]:text-foreground", cls)}>
+      className={cn("rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground aria-[current=page]:text-foreground", cls)}>
       {label}
     </SiteLink>
   )
 
   return (
-    <header className="sticky top-0 z-50 border-b bg-background/80 backdrop-blur-xl backdrop-saturate-150">
+    <header className="sticky top-0 z-50 border-b bg-background/85 backdrop-blur-md">
       <a href="#main" className="absolute -top-16 left-3 z-[100] rounded-lg bg-foreground px-3.5 py-2.5 text-background focus:top-3">{t("Skip to content", "Bỏ qua, tới nội dung")}</a>
-      <div className="mx-auto flex h-15 max-w-[1180px] items-center gap-5 px-4 sm:px-6">
-        <SiteLink to="" className="inline-flex min-h-11 items-center gap-2 text-[17px] font-semibold tracking-tight" aria-label={t("vnlogos home", "Trang chủ vnlogos")}>
+      <div className="mx-auto flex h-16 max-w-[1180px] items-center gap-4 px-4 sm:gap-6 sm:px-6">
+        <SiteLink to="" className="inline-flex min-h-11 shrink-0 items-center gap-2 text-[17px] font-semibold tracking-tight" aria-label={t("vnlogos home", "Trang chủ vnlogos")}>
           <DrumMark size={28} /><span>vn<span className="font-medium text-muted-foreground">logos</span></span>
         </SiteLink>
-        <nav aria-label={t("Main", "Chính")} className="hidden gap-0.5 md:flex">{nav.map(([s, to, l]) => link(s, to, l))}</nav>
 
-        <div className="ml-auto flex items-center gap-2">
-          <button type="button" onClick={() => openPalette()} aria-label={t("Search logos", "Tìm logo")}
-            className="inline-flex h-9 items-center gap-2 rounded-lg border border-input bg-card px-3 text-[13px] text-muted-foreground transition-colors hover:border-muted-foreground hover:text-foreground sm:min-w-52">
-            <SearchIcon className="size-4" /><span className="hidden sm:inline">{t("Search logos", "Tìm logo")}</span>
-            <Kbd className="ml-auto hidden sm:inline-flex">{mac ? "⌘" : "Ctrl"}K</Kbd>
-          </button>
+        <nav aria-label={t("Main", "Chính")} className="hidden shrink-0 items-center gap-1 lg:flex">{nav.map(([s, to, l]) => link(s, to, l))}</nav>
+
+        {/* Search is a visible field on tablet and up: the fastest way into the library. */}
+        <button type="button" onClick={() => openPalette()} aria-label={searchLabel}
+          className="ml-auto hidden h-10 w-full min-w-44 max-w-sm items-center gap-2.5 rounded-lg border border-input bg-card px-3.5 text-sm text-muted-foreground transition-colors hover:border-muted-foreground hover:text-foreground md:flex">
+          <SearchIcon className="size-4 shrink-0" />
+          <span className="truncate">{searchLabel}</span>
+          <Kbd className="ml-auto hidden shrink-0 lg:inline-flex">{mac ? "⌘" : "Ctrl"}K</Kbd>
+        </button>
+
+        <div className="ml-auto flex items-center gap-1.5 md:ml-0">
+          <Button variant="ghost" size="icon" className="md:hidden" onClick={() => openPalette()} aria-label={searchLabel}>
+            <SearchIcon />
+          </Button>
+
           <nav aria-label={t("Language", "Ngôn ngữ")} className="hidden items-center rounded-lg border border-input p-0.5 text-xs font-semibold sm:flex">
             {(["en", "vi"] as const).map((code) => code === lang ? (
-              <span key={code} aria-current="true" lang={code} className="rounded-md bg-accent px-2 py-1 text-foreground">{code.toUpperCase()}</span>
+              <span key={code} aria-current="true" lang={code} className="rounded-md bg-accent px-2.5 py-1.5 text-foreground">{code.toUpperCase()}</span>
             ) : (
-              <a key={code} href={otherLang(lang, pathname)} hrefLang={code} lang={code} className="rounded-md px-2 py-1 text-muted-foreground hover:text-foreground">{code.toUpperCase()}</a>
+              <a key={code} href={otherLang(lang, pathname)} hrefLang={code} lang={code} className="rounded-md px-2.5 py-1.5 text-muted-foreground transition-colors hover:text-foreground">{code.toUpperCase()}</a>
             ))}
           </nav>
-          <Button variant="outline" size="icon" onClick={() => setTheme(theme === "dark" ? "light" : "dark")} aria-label={theme === "dark" ? t("Switch to light theme", "Chuyển sang nền sáng") : t("Switch to dark theme", "Chuyển sang nền tối")}>
+
+          <Button variant="ghost" size="icon" onClick={() => setTheme(theme === "dark" ? "light" : "dark")} aria-label={theme === "dark" ? t("Switch to light theme", "Chuyển sang nền sáng") : t("Switch to dark theme", "Chuyển sang nền tối")}>
             {theme === "dark" ? <SunIcon /> : <MoonIcon />}
           </Button>
+
           <a href={REPO} aria-label={t("Star vnlogos on GitHub", "Gắn sao vnlogos trên GitHub")}
-            className="gh relative hidden h-9 items-center gap-2 rounded-lg border border-input bg-popover pr-3.5 pl-3 text-[13.5px] font-medium whitespace-nowrap transition-[border-color,box-shadow] hover:border-gold hover:shadow-[0_0_0_3px_color-mix(in_srgb,var(--gold)_14%,transparent)] lg:inline-flex">
-            <GitHubIcon className="size-[17px]" />
-            <span>{t("Star on GitHub", "Gắn sao GitHub")}</span>
-            {stars !== null && <b className="ml-0.5 border-l border-input pl-2.5 font-mono text-[12.5px] text-gold tabular-nums" title={t("Stars on GitHub", "Số sao trên GitHub")}>{starText(stars)}</b>}
+            className="gh relative hidden h-9 items-center gap-2 rounded-lg border border-input bg-card pr-3 pl-2.5 text-[13px] font-medium whitespace-nowrap transition-colors hover:border-muted-foreground xl:inline-flex">
+            <GitHubIcon className="size-4" />
+            <span>{t("Star", "Gắn sao")}</span>
+            {stars !== null && <b className="ml-0.5 border-l border-input pl-2 font-mono text-[12px] text-primary tabular-nums" title={t("Stars on GitHub", "Số sao trên GitHub")}>{starText(stars)}</b>}
             <span className="gh-peace" aria-hidden="true">
               <svg viewBox="0 0 24 24"><rect x="5.9" y="1.6" width="3.6" height="12.5" rx="1.8" transform="rotate(-13 7.7 13.5)" /><rect x="11.9" y="1.2" width="3.6" height="12.9" rx="1.8" transform="rotate(13 13.7 13.5)" /><path d="M5.4 13.8c0-1.5 1.1-2.4 2.5-2.4h7.6c2.2 0 3.6 1.4 3.6 3.6v3.2c0 2.6-2 4.4-4.6 4.4H9.6c-2.4 0-4.2-1.8-4.2-4.2Z" /><path className="fold" d="M12.4 12.2c2.2-.2 3.4.5 3.4 1.7s-1.2 1.8-3.4 1.6M12.6 15.6c2.6-.2 4 .6 4 1.8" /><rect x="4.6" y="14.6" width="9.2" height="3.6" rx="1.8" transform="rotate(-10 9.2 16.4)" /></svg>
               <i>hi</i><i>hi</i>
             </span>
           </a>
+
           <Sheet>
             <SheetTrigger asChild>
-              <Button variant="outline" size="icon" className="md:hidden" aria-label={t("Menu", "Menu")}><MenuIcon /></Button>
+              <Button variant="outline" size="icon" className="lg:hidden" aria-label={t("Menu", "Menu")}><MenuIcon /></Button>
             </SheetTrigger>
             <SheetContent side="right" className="w-72">
               <SheetHeader><SheetTitle className="flex items-center gap-2"><DrumMark size={22} />vnlogos</SheetTitle></SheetHeader>
