@@ -7,9 +7,12 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* Type: Be Vietnam Pro does the interface and body (it is built for Vietnamese diacritics);
+   Alegreya is the one display face, used only for headlines. JetBrains Mono is for code. */
 @theme inline {
     --font-heading: var(--font-sans);
     --font-sans: 'Be Vietnam Pro', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --font-serif: 'Alegreya', 'Iowan Old Style', Georgia, serif;
     --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
     --color-gold: var(--gold);
     --color-vermilion: var(--vermilion);
@@ -56,91 +59,92 @@
     --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-/* vnlogos: sơn mài (lacquer). Dark is the default (html.dark): warm black, cream ink, gold leaf,
-   vermilion. Light is white paper with warm-grey lines and the same gold and vermilion.
-   Chart series use the validated categorical pair (blue, orange) in each mode. */
+/* vnlogos: chàm and vôi. Chàm is the indigo of Vietnamese village cloth, vôi is the lime-white of
+   plaster walls. Gold leaf (vàng lá) is the one warm accent, used sparingly. Dark is the default
+   (html.dark): night indigo with periwinkle interaction colour. Light is lime-white paper with
+   deep chàm interaction colour. Chart series keep the validated categorical pair in each mode. */
 :root {
-    --background: #ffffff;
-    --foreground: #17120e;
-    --card: #fbfaf8;
-    --card-foreground: #17120e;
+    --background: #f4f4f0;
+    --foreground: #161a2e;
+    --card: #ffffff;
+    --card-foreground: #161a2e;
     --popover: #ffffff;
-    --popover-foreground: #17120e;
-    --primary: #b04a17;
+    --popover-foreground: #161a2e;
+    --primary: #2b3d8c;
     --primary-foreground: #ffffff;
-    --secondary: #f3f1ed;
-    --secondary-foreground: #3f362e;
-    --muted: #f8f7f4;
-    --muted-foreground: #6b6158;
-    --accent: #f3f1ed;
-    --accent-foreground: #17120e;
-    --destructive: #c0321f;
-    --border: #ebe7e1;
-    --input: #dcd5cb;
-    --ring: #b04a17;
+    --secondary: #e7e8e2;
+    --secondary-foreground: #343a52;
+    --muted: #eeefea;
+    --muted-foreground: #5b6178;
+    --accent: #e7e8e2;
+    --accent-foreground: #161a2e;
+    --destructive: #b6361f;
+    --border: #dcdcd5;
+    --input: #c8cac0;
+    --ring: #2b3d8c;
     --chart-1: #2a78d6;
     --chart-2: #eb6834;
     --chart-3: #1baf7a;
     --chart-4: #eda100;
     --chart-5: #e87ba4;
-    --radius: 0.75rem;
-    --sidebar: #fbfaf8;
-    --sidebar-foreground: #17120e;
-    --sidebar-primary: #b04a17;
+    --radius: 0.625rem;
+    --sidebar: #ffffff;
+    --sidebar-foreground: #161a2e;
+    --sidebar-primary: #2b3d8c;
     --sidebar-primary-foreground: #ffffff;
-    --sidebar-accent: #f3f1ed;
-    --sidebar-accent-foreground: #17120e;
-    --sidebar-border: #ebe7e1;
-    --sidebar-ring: #b04a17;
+    --sidebar-accent: #e7e8e2;
+    --sidebar-accent-foreground: #161a2e;
+    --sidebar-border: #dcdcd5;
+    --sidebar-ring: #2b3d8c;
     /* vnlogos extras */
-    --gold: #93650f;
-    --vermilion: #c0321f;
+    --gold: #7d5a10;
+    --vermilion: #b6361f;
     --plate: #ffffff;
-    --panel: #f8f7f4;
-    --code: #f8f7f4;
-    --tok-k: #c0321f; --tok-s: #8a5a10; --tok-t: #1e5aa8; --tok-c: #8c8070;
-    --nb-rock: #8f6a2a; --nb-leaf: #4f7a35; --nb-rice: #b39b4a; --nb-rice-2: #8a9a55; --nb-water: #2f7f91; --nb-red: #c0321f; --nb-cream: #6b6158;
+    --panel: #fbfbf8;
+    --code: #eeefea;
+    --tok-k: #b6361f; --tok-s: #7d5a10; --tok-t: #2b3d8c; --tok-c: #6b7185;
+    --nb-rock: #7d5a10; --nb-leaf: #3f6b3a; --nb-rice: #8a7a2c; --nb-rice-2: #6b7d3f; --nb-water: #2f6f86; --nb-red: #b6361f; --nb-cream: #343a52;
 }
 
 .dark {
-    --background: #120d0a;
-    --foreground: #f6eedf;
-    --card: #1a130f;
-    --card-foreground: #f6eedf;
-    --popover: #221913;
-    --popover-foreground: #f6eedf;
-    --primary: #e7b14c;
-    --primary-foreground: #1a1207;
-    --secondary: #221913;
-    --secondary-foreground: #d9ccb8;
-    --muted: #1a130f;
-    --muted-foreground: #a3927c;
-    --accent: #2b2019;
-    --accent-foreground: #f6eedf;
-    --destructive: #d8402c;
-    --border: #2b2019;
-    --input: #3c2e24;
-    --ring: #e7b14c;
+    --background: #0d1120;
+    --foreground: #eceef7;
+    --card: #151a2c;
+    --card-foreground: #eceef7;
+    --popover: #1b2137;
+    --popover-foreground: #eceef7;
+    --primary: #8fa3ef;
+    --primary-foreground: #0c1126;
+    --secondary: #1b2137;
+    --secondary-foreground: #c9cfe3;
+    --muted: #131829;
+    --muted-foreground: #9ba3bd;
+    --accent: #1f2640;
+    --accent-foreground: #eceef7;
+    --destructive: #f0694f;
+    --border: #242b44;
+    --input: #343c5c;
+    --ring: #8fa3ef;
     --chart-1: #3987e5;
     --chart-2: #d95926;
     --chart-3: #199e70;
     --chart-4: #c98500;
     --chart-5: #d55181;
-    --sidebar: #160f0c;
-    --sidebar-foreground: #f6eedf;
-    --sidebar-primary: #e7b14c;
-    --sidebar-primary-foreground: #1a1207;
-    --sidebar-accent: #2b2019;
-    --sidebar-accent-foreground: #f6eedf;
-    --sidebar-border: #2b2019;
-    --sidebar-ring: #e7b14c;
-    --gold: #e7b14c;
-    --vermilion: #d8402c;
-    --plate: #fffaf0;
-    --panel: #1a130f;
-    --code: #150f0c;
-    --tok-k: #ff8a70; --tok-s: #e7c178; --tok-t: #9cc3ff; --tok-c: #7d6d5c;
-    --nb-rock: #e7b14c; --nb-leaf: #86b45e; --nb-rice: #8f7d3a; --nb-rice-2: #5f6e35; --nb-water: #6fb7c4; --nb-red: #ec5a40; --nb-cream: #f6eedf;
+    --sidebar: #111629;
+    --sidebar-foreground: #eceef7;
+    --sidebar-primary: #8fa3ef;
+    --sidebar-primary-foreground: #0c1126;
+    --sidebar-accent: #1f2640;
+    --sidebar-accent-foreground: #eceef7;
+    --sidebar-border: #242b44;
+    --sidebar-ring: #8fa3ef;
+    --gold: #e3b45c;
+    --vermilion: #e8583f;
+    --plate: #fbfaf6;
+    --panel: #131829;
+    --code: #0a0e1a;
+    --tok-k: #f08a72; --tok-s: #e3c07a; --tok-t: #a9c2ff; --tok-c: #7f88a6;
+    --nb-rock: #e3b45c; --nb-leaf: #8cc08a; --nb-rice: #c9ad5a; --nb-rice-2: #8fae6a; --nb-water: #6fb7d0; --nb-red: #ec6a52; --nb-cream: #eceef7;
 }
 
 @layer base {
@@ -159,7 +163,7 @@
 }
 
 @layer base {
-  html { scroll-padding-top: 76px; -webkit-font-smoothing: antialiased; }
+  html { scroll-padding-top: 76px; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
   ::selection { background: color-mix(in srgb, var(--primary) 35%, transparent); }
 }
 
@@ -200,7 +204,7 @@
 @keyframes peace-hi { 0%, 58% { opacity: 0; transform: translate(0, 4px) scale(.6); } 66% { opacity: 1; transform: translate(2px, -6px) scale(1.05); } 84% { opacity: 1; transform: translate(5px, -13px) scale(1); } 96%, 100% { opacity: 0; transform: translate(7px, -18px) scale(.9); } }
 
 /* Footer: Ninh Bình in dots. */
-.nb { position: relative; height: 380px; overflow: hidden; border-bottom: 1px solid var(--border); background: radial-gradient(70% 90% at 50% 100%, color-mix(in srgb, var(--gold) 8%, transparent), transparent 70%); }
+.nb { position: relative; height: 380px; overflow: hidden; border-bottom: 1px solid var(--border); background: radial-gradient(70% 90% at 50% 100%, color-mix(in srgb, var(--primary) 8%, transparent), transparent 70%); }
 .nb canvas { display: block; width: 100%; height: 100%; cursor: grab; touch-action: pan-y; }
 .nb.grab canvas { cursor: grabbing; }
 .nb-tags span { position: absolute; left: 0; top: 0; pointer-events: none; white-space: nowrap; font: 500 11.5px/1 var(--font-mono); color: var(--secondary-foreground); padding: 5px 8px; border: 1px solid var(--input); border-radius: 999px; background: color-mix(in srgb, var(--background) 78%, transparent); backdrop-filter: blur(4px); margin: -30px 0 0 0; translate: -50% 0; }
@@ -208,24 +212,29 @@
 @media (max-width: 900px) { .nb { height: 320px; } }
 @media (max-width: 560px) { .nb { height: 280px; } .nb-tags span { font-size: 10.5px; padding: 4px 6px; } }
 
-/* Small mono label above a heading. */
-.eyebrow { display: inline-block; font: 500 12px/1 var(--font-mono); color: var(--gold); letter-spacing: .04em; }
+/* Small label above a heading: sentence case, sans, muted. No caps, no mono. */
+.eyebrow { display: inline-block; font: 600 13px/1.2 var(--font-sans); color: var(--muted-foreground); }
 
-/* Logo cards: dozens per page, so one short class each instead of long utility strings. */
+/* Display headline: the serif, tight, medium weight. Used for page and section titles. */
+.display { font-family: var(--font-serif); font-weight: 500; letter-spacing: -0.02em; line-height: 1.05; text-wrap: balance; }
+
+/* Logo cards: dozens per page, so one short class each instead of long utility strings.
+   Flat card, one border, the hover only changes the border and lifts a few pixels. */
 @layer components {
   .lc { position: relative; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius); background: var(--card); text-align: left; transition: transform .18s cubic-bezier(.2,.8,.2,1), border-color .18s, box-shadow .18s; }
-  .lc:hover { transform: translateY(-2px); border-color: var(--input); box-shadow: 0 12px 28px -16px rgb(0 0 0 / .55); }
+  .lc:hover { transform: translateY(-2px); border-color: var(--input); box-shadow: 0 14px 30px -20px color-mix(in srgb, var(--foreground) 45%, transparent); }
   .lc:active { transform: translateY(0) scale(.99); }
+  .lc:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
   .lc[hidden] { display: none; }
   .lc-stage { display: grid; place-items: center; height: 118px; background: radial-gradient(80% 90% at 50% 40%, var(--popover), var(--card)); }
   .lc-go { position: absolute; top: 8px; right: 8px; width: 16px; height: 16px; color: var(--muted-foreground); opacity: 0; transition: opacity .15s; }
   .lc:hover .lc-go { opacity: 1; }
   .lc-meta { flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 10px 12px 12px; border-top: 1px solid var(--border); }
-  .lc-meta small { font: 500 10px/1.2 var(--font-mono); letter-spacing: .06em; color: var(--muted-foreground); }
+  .lc-meta small { font: 500 11px/1.2 var(--font-sans); color: var(--muted-foreground); }
   .lc:hover .lc-meta small { color: color-mix(in srgb, var(--foreground) 80%, transparent); }
   .lc-meta span { font-size: 13.5px; font-weight: 600; line-height: 1.3; text-wrap: balance; overflow-wrap: anywhere; }
-  .lc-sq { width: 58px; height: 58px; border-radius: 14px; box-shadow: 0 8px 22px -10px rgb(0 0 0 / .7); transition: transform .25s cubic-bezier(.2,.8,.2,1); }
-  .lc-dish { width: 76px; height: 76px; border-radius: 16px; box-shadow: 0 8px 22px -12px rgb(0 0 0 / .6); transition: transform .25s cubic-bezier(.2,.8,.2,1); }
+  .lc-sq { width: 58px; height: 58px; border-radius: 14px; box-shadow: 0 8px 22px -12px rgb(0 0 0 / .6); transition: transform .25s cubic-bezier(.2,.8,.2,1); }
+  .lc-dish { width: 76px; height: 76px; border-radius: 16px; box-shadow: 0 8px 22px -14px rgb(0 0 0 / .5); transition: transform .25s cubic-bezier(.2,.8,.2,1); }
   .lc:hover .lc-sq, .lc:hover .lc-dish { transform: scale(1.06); }
   .lc-mono { filter: grayscale(1) contrast(1.05); }
   .lc-plate { display: grid; place-items: center; height: 58px; width: calc(100% - 24px); padding: 0 14px; border-radius: 10px; background: var(--plate); }
