@@ -1,8 +1,7 @@
-// Hero: the copy and search on the left, a Đông Sơn drum face with two orbits of brand tiles on
+// Hero: the headline and search on the left, a Đông Sơn drum face with two orbits of brand tiles on
 // the right.
 import { useState, type FormEvent } from "react"
 import { SearchIcon } from "lucide-react"
-import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group"
 import { PmInstall } from "@/components/site/code"
@@ -15,7 +14,7 @@ function drum() {
   const C = 300
   const P = (r: number, deg: number) => { const a = ((deg - 90) * Math.PI) / 180; return [C + r * Math.cos(a), C + r * Math.sin(a)].map((v) => +v.toFixed(2)) }
   const ring = (r: number, o = 0.5, w = 1) => `<circle cx="${C}" cy="${C}" r="${r}" fill="none" stroke="currentColor" stroke-width="${w}" opacity="${o}"/>`
-  let s = `<defs><radialGradient id="hm-sun" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="currentColor" stop-opacity=".35"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></radialGradient></defs>`
+  let s = `<defs><radialGradient id="hm-sun" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="currentColor" stop-opacity=".3"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></radialGradient></defs>`
   s += `<circle cx="${C}" cy="${C}" r="140" fill="url(#hm-sun)"/>`
   // 14-point star with hatched wedges between the rays.
   const star: string[] = []
@@ -46,6 +45,9 @@ const INNER = pick(["highlands", "gs25", "grab", "phuc-long", "shopee", "banh-mi
 const OUTER = pick(["pho-thin", "circle-k", "the-coffee-house", "vietnam-airlines", "katinat", "be", "winmart", "pizza-4ps", "cgv", "petrolimex", "mixue", "lotteria"])
 if (OUTER.length < 10) for (const b of brands) if (OUTER.length < 12 && !OUTER.includes(b) && !INNER.includes(b)) OUTER.push(b)
 
+// Searches people actually make: a quick way in for someone who does not know what to type.
+const SUGGESTIONS = ["highlands", "phở", "Vietcombank", "cà phê"]
+
 function Orbit({ list, r, outer }: { list: Brand[]; r: number; outer?: boolean }) {
   return (
     <div className={outer ? "hm-orbit hm-o2" : "hm-orbit"}>
@@ -66,38 +68,50 @@ export function Hero({ onSearch }: { onSearch: (q: string) => void }) {
   const t = useT()
   const [q, setQ] = useState("")
   const submit = (e: FormEvent) => { e.preventDefault(); onSearch(q) }
+  const pickSuggestion = (s: string) => { setQ(s); onSearch(s) }
   return (
-    <section aria-labelledby="hero-title" className="hm-hero relative grid items-center gap-6 overflow-hidden border-b px-4 pt-10 pb-8 sm:px-6 sm:pt-12 sm:pb-10 md:min-h-[640px] md:grid-cols-2 md:pt-14 md:pr-10 md:pb-12 md:pl-14">
+    <section aria-labelledby="hero-title" className="hm-hero relative grid items-center gap-10 overflow-hidden border-b px-5 pt-12 pb-12 sm:px-8 md:min-h-[640px] md:grid-cols-[1.1fr_1fr] md:gap-12 md:pt-16 md:pr-12 md:pb-14 md:pl-14">
       <div className="hm-enter relative z-[1] min-w-0">
-        <Badge variant="outline" className="h-auto gap-2 border-input bg-panel py-1.5 pr-3 pl-2.5 font-mono text-xs font-medium text-muted-foreground">
-          <i className="hm-star size-2 bg-vermilion" aria-hidden="true" />
-          {t(`Made in Vietnam · ${ALL} logos & icons · MIT`, `Làm tại Việt Nam · ${ALL} logo & icon · MIT`)}
-        </Badge>
-        <h1 id="hero-title" className="mt-5.5 mb-2.5 text-[36px] leading-[1.02] font-bold tracking-[-0.04em] text-balance sm:text-[clamp(38px,4.9vw,62px)]">
+        <h1 id="hero-title" className="display text-[42px] sm:text-[58px] md:text-[clamp(42px,4.9vw,64px)]">
           {t("Vietnamese logos and icons, ready for your app", "Logo và icon Việt Nam, sẵn sàng cho app của bạn")}
         </h1>
-        <p className="mb-4.5 text-[clamp(18px,1.8vw,22px)] tracking-[-0.01em] text-gold italic">{t("Brands, food, cafés, banks and places", "Thương hiệu, quán ăn, cà phê, ngân hàng, địa danh")}</p>
-        <p className="mb-6.5 max-w-[32em] text-[15.5px] text-pretty text-muted-foreground">
+        <p className="mt-5 text-lg font-medium text-foreground/90">
+          {t("Brands, food, cafés, banks and places", "Thương hiệu, quán ăn, cà phê, ngân hàng, địa danh")}
+        </p>
+        <p className="mt-3 max-w-[36em] text-[15.5px] leading-relaxed text-pretty text-muted-foreground">
           {t(`${brands.length} brands, from street stalls and cafés to shops, airlines and apps, plus ${banks.length} banks, ${dishes.length} hand-drawn dishes and ${lines.length} line icons of places across the country. Download a file, restyle a dish or line icon in Logo Studio, or add a React component with one command.`,
             `${brands.length} thương hiệu, từ xe đồ ăn đường phố, quán cà phê đến cửa hàng, hãng bay và ứng dụng, cùng ${banks.length} ngân hàng, ${dishes.length} món ăn vẽ tay và ${lines.length} line icon địa danh khắp cả nước. Tải file về, chỉnh món ăn hay line icon trong Logo Studio, hoặc thêm component React bằng một lệnh.`)}
         </p>
-        <form role="search" action="#logos" id="hero-find" onSubmit={submit} className="w-full max-w-[460px]">
+
+        <form role="search" action="#logos" id="hero-find" onSubmit={submit} className="mt-7 w-full max-w-[500px]">
           <label className="sr-only" htmlFor="hero-q">{t("Search logos", "Tìm logo")}</label>
-          <InputGroup className="h-12 rounded-[11px] bg-panel pr-1 dark:bg-panel has-[[data-slot=input-group-control]:focus-visible]:border-gold has-[[data-slot=input-group-control]:focus-visible]:ring-gold/15">
+          <InputGroup className="h-13 rounded-xl bg-card pr-1.5 has-[[data-slot=input-group-control]:focus-visible]:border-ring has-[[data-slot=input-group-control]:focus-visible]:ring-ring/20">
             <InputGroupAddon><SearchIcon className="size-[17px]" /></InputGroupAddon>
             <InputGroupInput
               id="hero-q" type="search" value={q} onChange={(e) => setQ(e.target.value)}
-              placeholder={t("highlands, phở, áo dài…", "highlands, phở, áo dài…")} autoComplete="off" spellCheck={false} className="text-[14.5px]"
+              placeholder={t("Search a brand, dish or bank", "Tìm thương hiệu, món ăn, ngân hàng")} autoComplete="off" spellCheck={false} className="text-[15px]"
             />
-            <Button type="submit" className="h-9 rounded-lg bg-vermilion px-3.5 text-[13.5px] font-semibold text-[#fff8ec] hover:bg-vermilion hover:brightness-110">{t("Search", "Tìm")}</Button>
+            <Button type="submit" className="h-10 rounded-lg px-4 text-sm font-semibold">{t("Search", "Tìm")}</Button>
           </InputGroup>
         </form>
-        <div className="mt-4.5 flex w-full max-w-[460px] flex-col gap-2">
-          <span className="eyebrow" id="install-label">{t("Install vnlogos", "Cài vnlogos")}</span>
-          <div role="group" aria-labelledby="install-label"><PmInstall className="rounded-[14px]" /></div>
+        <div className="mt-3 flex flex-wrap items-center gap-x-1 gap-y-1 text-sm text-muted-foreground">
+          <span className="mr-1">{t("Try", "Thử")}</span>
+          {SUGGESTIONS.map((s) => (
+            <button key={s} type="button" onClick={() => pickSuggestion(s)}
+              className="rounded-md px-2 py-1 text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-primary">
+              {s}
+            </button>
+          ))}
+        </div>
+
+        <div className="mt-9 max-w-[500px]">
+          <p id="install-label" className="mb-2 text-sm font-medium text-muted-foreground">{t("Install vnlogos", "Cài vnlogos")}</p>
+          <div role="group" aria-labelledby="install-label"><PmInstall className="rounded-xl" /></div>
+          <p className="mt-2.5 text-sm text-muted-foreground">{t(`${ALL} logos and icons, MIT licensed, free to use.`, `${ALL} logo và icon, giấy phép MIT, dùng miễn phí.`)}</p>
         </div>
       </div>
-      <div className="hm-drum relative aspect-square w-full max-w-[420px] justify-self-center text-gold md:max-w-[560px]" aria-hidden="true">
+
+      <div className="hm-drum relative aspect-square w-full max-w-[420px] justify-self-center text-primary md:max-w-[540px]" aria-hidden="true">
         <svg className="hm-drum-svg" viewBox="0 0 600 600" aria-hidden="true" focusable="false" dangerouslySetInnerHTML={{ __html: DRUM }} />
         <Orbit list={INNER} r={150} />
         <Orbit list={OUTER.slice(0, 12)} r={233} outer />
